@@ -72,5 +72,8 @@ module top(
       .R (1'b0),  
       .S (1'b0)        
     );    
+    
+    // turn on LED when MMCM is locked
+    assign led_locked = mmcm_locked;
 
 endmodule
