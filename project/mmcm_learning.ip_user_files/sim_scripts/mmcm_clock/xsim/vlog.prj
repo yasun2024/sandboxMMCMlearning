@@ -1,0 +1,7 @@
+verilog xil_defaultlib --include "../../../ipstatic" \
+"../../../../mmcm_learning.gen/sources_1/ip/mmcm_clock/mmcm_clock_clk_wiz.v" \
+"../../../../mmcm_learning.gen/sources_1/ip/mmcm_clock/mmcm_clock.v" \
+
+verilog xil_defaultlib "glbl.v"
+
+nosort
