@@ -57,7 +57,7 @@
 //   Clock     Freq (MHz)  (degrees)    (%)     Jitter (ps)  Error (ps)
 //----------------------------------------------------------------------------
 // clk_out1__10.00000______0.000______50.0______197.700_____96.948
-// clk_out2__10.00000_____90.000______50.0______197.700_____96.948
+// clk_out2__10.00000______0.000______50.0______197.700_____96.948
 //
 //----------------------------------------------------------------------------
 // Input Clock   Freq (MHz)    Input Jitter (UI)
@@ -66,13 +66,18 @@
 
 `timescale 1ps/1ps
 
-(* CORE_GENERATION_INFO = "mmcm_clock,clk_wiz_v6_0_11_0_0,{component_name=mmcm_clock,use_phase_alignment=true,use_min_o_jitter=false,use_max_i_jitter=false,use_dyn_phase_shift=false,use_inclk_switchover=false,use_dyn_reconfig=false,enable_axi=0,feedback_source=FDBK_AUTO,PRIMITIVE=MMCM,num_out_clk=2,clkin1_period=8.000,clkin2_period=10.000,use_power_down=false,use_reset=true,use_locked=true,use_inclk_stopped=false,feedback_type=SINGLE,CLOCK_MGR_TYPE=NA,manual_override=true}" *)
+(* CORE_GENERATION_INFO = "mmcm_clock,clk_wiz_v6_0_11_0_0,{component_name=mmcm_clock,use_phase_alignment=true,use_min_o_jitter=false,use_max_i_jitter=false,use_dyn_phase_shift=true,use_inclk_switchover=false,use_dyn_reconfig=false,enable_axi=0,feedback_source=FDBK_AUTO,PRIMITIVE=MMCM,num_out_clk=2,clkin1_period=8.000,clkin2_period=10.000,use_power_down=false,use_reset=true,use_locked=true,use_inclk_stopped=false,feedback_type=SINGLE,CLOCK_MGR_TYPE=NA,manual_override=false}" *)
 
 module mmcm_clock 
  (
   // Clock out ports
   output        clk_out1,
   output        clk_out2,
+  // Dynamic phase shift ports
+  input         psclk,
+  input         psen,
+  input         psincdec,
+  output        psdone,
   // Status and control signals
   input         reset,
   output        locked,
@@ -85,6 +90,11 @@ module mmcm_clock
   // Clock out ports  
   .clk_out1(clk_out1),
   .clk_out2(clk_out2),
+  // Dynamic phase shift ports                
+  .psclk(psclk),
+  .psen(psen),
+  .psincdec(psincdec),
+  .psdone(psdone),
   // Status and control signals               
   .reset(reset), 
   .locked(locked),

@@ -1,7 +1,7 @@
 // Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
-// Date        : Mon Dec 14 11:57:40 2026
+// Date        : Thu Dec 17 09:46:55 2026
 // Host        : ELEC-ENG07 running 64-bit major release  (build 9200)
 // Command     : write_verilog -force -mode funcsim
 //               c:/sandbox/FPGA/mmcm_learning/project/mmcm_learning.gen/sources_1/ip/mmcm_clock/mmcm_clock_sim_netlist.v
@@ -16,11 +16,19 @@
 module mmcm_clock
    (clk_out1,
     clk_out2,
+    psclk,
+    psen,
+    psincdec,
+    psdone,
     reset,
     locked,
     clk_in1);
   output clk_out1;
   output clk_out2;
+  input psclk;
+  input psen;
+  input psincdec;
+  output psdone;
   input reset;
   output locked;
   input clk_in1;
@@ -29,6 +37,10 @@ module mmcm_clock
   wire clk_out1;
   wire clk_out2;
   wire locked;
+  wire psclk;
+  wire psdone;
+  wire psen;
+  wire psincdec;
   wire reset;
 
   mmcm_clock_clk_wiz inst
@@ -36,17 +48,29 @@ module mmcm_clock
         .clk_out1(clk_out1),
         .clk_out2(clk_out2),
         .locked(locked),
+        .psclk(psclk),
+        .psdone(psdone),
+        .psen(psen),
+        .psincdec(psincdec),
         .reset(reset));
 endmodule
 
 module mmcm_clock_clk_wiz
    (clk_out1,
     clk_out2,
+    psclk,
+    psen,
+    psincdec,
+    psdone,
     reset,
     locked,
     clk_in1);
   output clk_out1;
   output clk_out2;
+  input psclk;
+  input psen;
+  input psincdec;
+  output psdone;
   input reset;
   output locked;
   input clk_in1;
@@ -60,6 +84,10 @@ module mmcm_clock_clk_wiz
   wire clkfbout_buf_mmcm_clock;
   wire clkfbout_mmcm_clock;
   wire locked;
+  wire psclk;
+  wire psdone;
+  wire psen;
+  wire psincdec;
   wire reset;
   wire NLW_mmcm_adv_inst_CLKFBOUTB_UNCONNECTED;
   wire NLW_mmcm_adv_inst_CLKFBSTOPPED_UNCONNECTED;
@@ -74,7 +102,6 @@ module mmcm_clock_clk_wiz
   wire NLW_mmcm_adv_inst_CLKOUT5_UNCONNECTED;
   wire NLW_mmcm_adv_inst_CLKOUT6_UNCONNECTED;
   wire NLW_mmcm_adv_inst_DRDY_UNCONNECTED;
-  wire NLW_mmcm_adv_inst_PSDONE_UNCONNECTED;
   wire [15:0]NLW_mmcm_adv_inst_DO_UNCONNECTED;
 
   (* BOX_TYPE = "PRIMITIVE" *) 
@@ -113,8 +140,8 @@ module mmcm_clock_clk_wiz
     .CLKOUT0_USE_FINE_PS("FALSE"),
     .CLKOUT1_DIVIDE(100),
     .CLKOUT1_DUTY_CYCLE(0.500000),
-    .CLKOUT1_PHASE(90.000000),
-    .CLKOUT1_USE_FINE_PS("FALSE"),
+    .CLKOUT1_PHASE(0.000000),
+    .CLKOUT1_USE_FINE_PS("TRUE"),
     .CLKOUT2_DIVIDE(1),
     .CLKOUT2_DUTY_CYCLE(0.500000),
     .CLKOUT2_PHASE(0.000000),
@@ -177,10 +204,10 @@ module mmcm_clock_clk_wiz
         .DRDY(NLW_mmcm_adv_inst_DRDY_UNCONNECTED),
         .DWE(1'b0),
         .LOCKED(locked),
-        .PSCLK(1'b0),
-        .PSDONE(NLW_mmcm_adv_inst_PSDONE_UNCONNECTED),
-        .PSEN(1'b0),
-        .PSINCDEC(1'b0),
+        .PSCLK(psclk),
+        .PSDONE(psdone),
+        .PSEN(psen),
+        .PSINCDEC(psincdec),
         .PWRDWN(1'b0),
         .RST(reset));
 endmodule

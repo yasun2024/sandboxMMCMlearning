@@ -57,7 +57,7 @@
 //   Clock     Freq (MHz)  (degrees)    (%)     Jitter (ps)  Error (ps)
 //----------------------------------------------------------------------------
 // clk_out1__10.00000______0.000______50.0______197.700_____96.948
-// clk_out2__10.00000_____90.000______50.0______197.700_____96.948
+// clk_out2__10.00000______0.000______50.0______197.700_____96.948
 //
 //----------------------------------------------------------------------------
 // Input Clock   Freq (MHz)    Input Jitter (UI)
@@ -72,6 +72,11 @@ module mmcm_clock_clk_wiz
   // Clock out ports
   output        clk_out1,
   output        clk_out2,
+  // Dynamic phase shift ports
+  input         psclk,
+  input         psen,
+  input         psincdec,
+  output        psdone,
   // Status and control signals
   input         reset,
   output        locked,
@@ -105,7 +110,6 @@ wire clk_in2_mmcm_clock;
 
   wire [15:0] do_unused;
   wire        drdy_unused;
-  wire        psdone_unused;
   wire        locked_int;
   wire        clkfbout_mmcm_clock;
   wire        clkfbout_buf_mmcm_clock;
@@ -137,9 +141,9 @@ wire clk_in2_mmcm_clock;
     .CLKOUT0_DUTY_CYCLE   (0.500),
     .CLKOUT0_USE_FINE_PS  ("FALSE"),
     .CLKOUT1_DIVIDE       (100),
-    .CLKOUT1_PHASE        (90.000),
+    .CLKOUT1_PHASE        (0.000),
     .CLKOUT1_DUTY_CYCLE   (0.500),
-    .CLKOUT1_USE_FINE_PS  ("FALSE"),
+    .CLKOUT1_USE_FINE_PS  ("TRUE"),
     .CLKIN1_PERIOD        (8.000))
   mmcm_adv_inst
     // Output clocks
@@ -172,10 +176,10 @@ wire clk_in2_mmcm_clock;
     .DRDY                (drdy_unused),
     .DWE                 (1'b0),
     // Ports for dynamic phase shift
-    .PSCLK               (1'b0),
-    .PSEN                (1'b0),
-    .PSINCDEC            (1'b0),
-    .PSDONE              (psdone_unused),
+    .PSCLK               (psclk),
+    .PSEN                (psen),
+    .PSINCDEC            (psincdec),
+    .PSDONE              (psdone),
     // Other control and status signals
     .LOCKED              (locked_int),
     .CLKINSTOPPED        (clkinstopped_unused),
