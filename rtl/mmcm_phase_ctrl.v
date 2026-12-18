@@ -120,7 +120,7 @@ module mmcm_phase_ctrl (
                     WAIT_DONE: begin
                               // wait until the done wire is set
                               if(psdone) begin
-                                  remaining_steps <= steps - 16'd1;
+                                  remaining_steps <= remaining_steps - 16'd1;
                                   state <= CHECK;
                               end
                           end
