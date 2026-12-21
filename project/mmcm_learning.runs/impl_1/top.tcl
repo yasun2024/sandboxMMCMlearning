@@ -127,6 +127,7 @@ set rc [catch {
   create_msg_db write_bitstream.pb
   set_param checkpoint.writeSynthRtdsInDcp 1
   set_param chipscope.maxJobs 6
+  set_param xicom.use_bs_reader 1
   open_checkpoint top_routed.dcp
   set_property webtalk.parent_dir c:/sandbox/FPGA/mmcm_learning/project/mmcm_learning.cache/wt [current_project]
 set_property TOP top [current_fileset]

@@ -1,7 +1,7 @@
 -- Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
--- Date        : Thu Dec 17 09:46:55 2026
+-- Date        : Mon Dec 21 16:16:05 2026
 -- Host        : ELEC-ENG07 running 64-bit major release  (build 9200)
 -- Command     : write_vhdl -force -mode funcsim
 --               c:/sandbox/FPGA/mmcm_learning/project/mmcm_learning.gen/sources_1/ip/mmcm_clock/mmcm_clock_sim_netlist.vhdl
@@ -29,7 +29,6 @@ entity mmcm_clock_clk_wiz is
 end mmcm_clock_clk_wiz;
 
 architecture STRUCTURE of mmcm_clock_clk_wiz is
-  signal clk_in1_mmcm_clock : STD_LOGIC;
   signal clk_out1_mmcm_clock : STD_LOGIC;
   signal clk_out2_mmcm_clock : STD_LOGIC;
   signal clkfbout_buf_mmcm_clock : STD_LOGIC;
@@ -50,13 +49,6 @@ architecture STRUCTURE of mmcm_clock_clk_wiz is
   signal NLW_mmcm_adv_inst_DO_UNCONNECTED : STD_LOGIC_VECTOR ( 15 downto 0 );
   attribute BOX_TYPE : string;
   attribute BOX_TYPE of clkf_buf : label is "PRIMITIVE";
-  attribute BOX_TYPE of clkin1_ibufg : label is "PRIMITIVE";
-  attribute CAPACITANCE : string;
-  attribute CAPACITANCE of clkin1_ibufg : label is "DONT_CARE";
-  attribute IBUF_DELAY_VALUE : string;
-  attribute IBUF_DELAY_VALUE of clkin1_ibufg : label is "0";
-  attribute IFD_DELAY_VALUE : string;
-  attribute IFD_DELAY_VALUE of clkin1_ibufg : label is "AUTO";
   attribute BOX_TYPE of clkout1_buf : label is "PRIMITIVE";
   attribute BOX_TYPE of clkout2_buf : label is "PRIMITIVE";
   attribute BOX_TYPE of mmcm_adv_inst : label is "PRIMITIVE";
@@ -65,15 +57,6 @@ clkf_buf: unisim.vcomponents.BUFG
      port map (
       I => clkfbout_mmcm_clock,
       O => clkfbout_buf_mmcm_clock
-    );
-clkin1_ibufg: unisim.vcomponents.IBUF
-    generic map(
-      CCIO_EN => "TRUE",
-      IOSTANDARD => "DEFAULT"
-    )
-        port map (
-      I => clk_in1,
-      O => clk_in1_mmcm_clock
     );
 clkout1_buf: unisim.vcomponents.BUFG
      port map (
@@ -141,7 +124,7 @@ mmcm_adv_inst: unisim.vcomponents.MMCME2_ADV
       CLKFBOUT => clkfbout_mmcm_clock,
       CLKFBOUTB => NLW_mmcm_adv_inst_CLKFBOUTB_UNCONNECTED,
       CLKFBSTOPPED => NLW_mmcm_adv_inst_CLKFBSTOPPED_UNCONNECTED,
-      CLKIN1 => clk_in1_mmcm_clock,
+      CLKIN1 => clk_in1,
       CLKIN2 => '0',
       CLKINSEL => '1',
       CLKINSTOPPED => NLW_mmcm_adv_inst_CLKINSTOPPED_UNCONNECTED,

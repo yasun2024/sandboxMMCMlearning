@@ -86,9 +86,7 @@ module mmcm_clock_clk_wiz
   //------------------------------------
 wire clk_in1_mmcm_clock;
 wire clk_in2_mmcm_clock;
-  IBUF clkin1_ibufg
-   (.O (clk_in1_mmcm_clock),
-    .I (clk_in1));
+  assign clk_in1_mmcm_clock = clk_in1;
 
 
 

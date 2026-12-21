@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
-| Date         : Mon Dec 14 14:04:26 2026
+| Date         : Mon Dec 14 15:09:36 2026
 | Host         : ELEC-ENG07 running 64-bit major release  (build 9200)
 | Command      : report_utilization -file top_utilization_placed.rpt -pb top_utilization_placed.pb
 | Design       : top
@@ -172,11 +172,10 @@ Table of Contents
 +------------+------+---------------------+
 |  Ref Name  | Used | Functional Category |
 +------------+------+---------------------+
+| OBUF       |    3 |                  IO |
 | BUFG       |    3 |               Clock |
 | ODDR       |    2 |                  IO |
-| OBUF       |    2 |                  IO |
 | IBUF       |    2 |                  IO |
-| OBUFT      |    1 |                  IO |
 | MMCME2_ADV |    1 |               Clock |
 +------------+------+---------------------+
 

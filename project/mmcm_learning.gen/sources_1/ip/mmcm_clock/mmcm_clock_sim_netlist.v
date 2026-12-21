@@ -1,7 +1,7 @@
 // Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
-// Date        : Thu Dec 17 09:46:55 2026
+// Date        : Mon Dec 21 16:16:05 2026
 // Host        : ELEC-ENG07 running 64-bit major release  (build 9200)
 // Command     : write_verilog -force -mode funcsim
 //               c:/sandbox/FPGA/mmcm_learning/project/mmcm_learning.gen/sources_1/ip/mmcm_clock/mmcm_clock_sim_netlist.v
@@ -33,7 +33,7 @@ module mmcm_clock
   output locked;
   input clk_in1;
 
-  (* IBUF_LOW_PWR *) wire clk_in1;
+  wire clk_in1;
   wire clk_out1;
   wire clk_out2;
   wire locked;
@@ -76,7 +76,6 @@ module mmcm_clock_clk_wiz
   input clk_in1;
 
   wire clk_in1;
-  wire clk_in1_mmcm_clock;
   wire clk_out1;
   wire clk_out1_mmcm_clock;
   wire clk_out2;
@@ -108,16 +107,6 @@ module mmcm_clock_clk_wiz
   BUFG clkf_buf
        (.I(clkfbout_mmcm_clock),
         .O(clkfbout_buf_mmcm_clock));
-  (* BOX_TYPE = "PRIMITIVE" *) 
-  (* CAPACITANCE = "DONT_CARE" *) 
-  (* IBUF_DELAY_VALUE = "0" *) 
-  (* IFD_DELAY_VALUE = "AUTO" *) 
-  IBUF #(
-    .CCIO_EN("TRUE"),
-    .IOSTANDARD("DEFAULT")) 
-    clkin1_ibufg
-       (.I(clk_in1),
-        .O(clk_in1_mmcm_clock));
   (* BOX_TYPE = "PRIMITIVE" *) 
   BUFG clkout1_buf
        (.I(clk_out1_mmcm_clock),
@@ -181,7 +170,7 @@ module mmcm_clock_clk_wiz
         .CLKFBOUT(clkfbout_mmcm_clock),
         .CLKFBOUTB(NLW_mmcm_adv_inst_CLKFBOUTB_UNCONNECTED),
         .CLKFBSTOPPED(NLW_mmcm_adv_inst_CLKFBSTOPPED_UNCONNECTED),
-        .CLKIN1(clk_in1_mmcm_clock),
+        .CLKIN1(clk_in1),
         .CLKIN2(1'b0),
         .CLKINSEL(1'b1),
         .CLKINSTOPPED(NLW_mmcm_adv_inst_CLKINSTOPPED_UNCONNECTED),

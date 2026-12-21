@@ -70,6 +70,21 @@ proc create_report { reportName command } {
   }
 }
 OPTRACE "mmcm_clock_synth_1" START { ROLLUP_AUTO }
+set_param checkpoint.writeSynthRtdsInDcp 1
+set_msg_config -id {Synth 8-256} -limit 10000
+set_msg_config -id {Synth 8-638} -limit 10000
+set_msg_config  -id {Synth 8-350}  -suppress 
+set_msg_config  -id {Synth 8-5396}  -suppress 
+set_msg_config  -id {DRC REQP-1839}  -suppress 
+set_msg_config  -id {DRC REQP-1840}  -suppress 
+set_msg_config  -id {Synth 8-3331}  -suppress 
+set_msg_config  -id {Synth 8-7023}  -suppress 
+set_msg_config  -id {Synth 8-7129}  -suppress 
+set_msg_config  -id {Synth 8-3332}  -suppress 
+set_msg_config  -id {Synth 8-5788}  -suppress 
+set_msg_config  -id {filemgmt 56-147}  -suppress 
+set_msg_config  -id {Synth 8-2292}  -suppress 
+set_msg_config  -id {Synth 8-7071}  -suppress 
 set_param project.vivado.isBlockSynthRun true
 set_msg_config -msgmgr_mode ooc_run
 OPTRACE "Creating in-memory project" START { }
@@ -92,6 +107,7 @@ read_ip -quiet c:/sandbox/FPGA/mmcm_learning/project/mmcm_learning.srcs/sources_
 set_property used_in_implementation false [get_files -all c:/sandbox/FPGA/mmcm_learning/project/mmcm_learning.gen/sources_1/ip/mmcm_clock/mmcm_clock_board.xdc]
 set_property used_in_implementation false [get_files -all c:/sandbox/FPGA/mmcm_learning/project/mmcm_learning.gen/sources_1/ip/mmcm_clock/mmcm_clock.xdc]
 set_property used_in_implementation false [get_files -all c:/sandbox/FPGA/mmcm_learning/project/mmcm_learning.gen/sources_1/ip/mmcm_clock/mmcm_clock_ooc.xdc]
+set_property used_in_implementation false [get_files -all c:/sandbox/FPGA/mmcm_learning/project/mmcm_learning.gen/sources_1/ip/mmcm_clock/mmcm_clock_late.xdc]
 
 OPTRACE "Adding files" END { }
 # Mark all dcp files as not used in implementation to prevent them from being

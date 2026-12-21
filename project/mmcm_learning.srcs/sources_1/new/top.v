@@ -34,10 +34,25 @@ module top(
     wire clk_90deg;
     wire mmcm_locked;
     
+    wire clk_125mhz_ibuf;
+    wire clk_125mhz_global;
+    
+    // Receive the external 125MHz clock
+    IBUF u_clk_ibuf(
+        .I(clk_125mhz),
+        .O(clk_125mhz_ibuf)
+    );
+    
+    // Distribute the clock using the global clock network
+    BUFG u_clk_bufg(
+        .I(clk_125mhz_ibuf),
+        .O(clk_125mhz_global)
+    );
+    
     // Generate two 10 MHz clocks using MMCM
     
     mmcm_clock u_mmcm (
-        .clk_in1  (clk_125mhz),
+        .clk_in1  (clk_125mhz_global),
         .reset    (reset),
         .clk_out1 (clk_0deg),
         .clk_out2 (clk_90deg),

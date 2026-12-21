@@ -16,6 +16,10 @@ set_property KEEP_HIERARCHY SOFT [get_cells inst -quiet] -quiet
 # XDC: The top module name and the constraint reference have the same name: 'mmcm_clock'. Do not add the DONT_TOUCH constraint.
 #dup# set_property KEEP_HIERARCHY SOFT [get_cells inst -quiet] -quiet
 
+# XDC: c:/sandbox/FPGA/mmcm_learning/project/mmcm_learning.gen/sources_1/ip/mmcm_clock/mmcm_clock_late.xdc
+# XDC: The top module name and the constraint reference have the same name: 'mmcm_clock'. Do not add the DONT_TOUCH constraint.
+#dup# set_property KEEP_HIERARCHY SOFT [get_cells inst -quiet] -quiet
+
 # IP: c:/sandbox/FPGA/mmcm_learning/project/mmcm_learning.srcs/sources_1/ip/mmcm_clock/mmcm_clock.xci
 # IP: The module: 'mmcm_clock' is the root of the design. Do not add the DONT_TOUCH constraint.
 
@@ -28,5 +32,9 @@ set_property KEEP_HIERARCHY SOFT [get_cells inst -quiet] -quiet
 #dup# set_property KEEP_HIERARCHY SOFT [get_cells inst -quiet] -quiet
 
 # XDC: c:/sandbox/FPGA/mmcm_learning/project/mmcm_learning.gen/sources_1/ip/mmcm_clock/mmcm_clock_ooc.xdc
+# XDC: The top module name and the constraint reference have the same name: 'mmcm_clock'. Do not add the DONT_TOUCH constraint.
+#dup# set_property KEEP_HIERARCHY SOFT [get_cells inst -quiet] -quiet
+
+# XDC: c:/sandbox/FPGA/mmcm_learning/project/mmcm_learning.gen/sources_1/ip/mmcm_clock/mmcm_clock_late.xdc
 # XDC: The top module name and the constraint reference have the same name: 'mmcm_clock'. Do not add the DONT_TOUCH constraint.
 #dup# set_property KEEP_HIERARCHY SOFT [get_cells inst -quiet] -quiet
