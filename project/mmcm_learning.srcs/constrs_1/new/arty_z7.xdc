@@ -3,6 +3,9 @@
 # MMCM Learning - Lesson 1
 # ========================================
 
+# Primary 125 MHz input clock
+create_clock -name sys_clk -period 8.000 -waveform {0 4.000} [get_ports clk_125mhz]
+
 #125 MHz onboard oscillator
 set_property -dict {PACKAGE_PIN H16 IOSTANDARD LVCMOS33} [get_ports clk_125mhz]
 
