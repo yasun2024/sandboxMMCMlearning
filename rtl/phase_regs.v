@@ -82,7 +82,13 @@ module phase_reg (
                     REG_CONTROL: begin
                         if(locked && !busy && !phase_start) begin
                             phase_direction <= reg_writedata[1];
-                            phase_start     <= reg_writedata[0];
+                            //phase_start     <= reg_writedata[0];
+                            
+                            if(1 == reg_writedata[0]) begin
+                                phase_start     <= 1'b1;
+                                // clear previous completion statua
+                                done_sticky     <= 1'b0;
+                            end
                         end
                     end
                     
