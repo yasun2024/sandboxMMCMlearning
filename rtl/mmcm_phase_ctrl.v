@@ -35,6 +35,7 @@ module mmcm_phase_ctrl (
     // Status interface
     output reg         busy,
     output reg         done,
+    output wire        locked_status,
     
     //MMCM interface
     output reg         psen,
@@ -57,6 +58,8 @@ module mmcm_phase_ctrl (
     // Synchronize MMCM_LOCKED into our clock domain
     (* ASYNC_REG = "TRUE" *)
     reg [1:0] locked_sync;
+    
+    assign locked_status = locked_sync[1];
     
     always @(posedge clk or posedge reset) begin
         if (reset)
