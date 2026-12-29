@@ -34,11 +34,13 @@ module tb_phase_regs;
     reg[7:0]   reg_address;
     reg[31:0]  reg_writedata;
     
-    reg [31:0]  reg_readdata;
     
-    reg         phase_start;
-    reg         phase_direction;
-    reg [15:0]  phase_steps;   
+    // Output signals from the dut
+    wire [31:0]  reg_readdata;
+    
+    wire         phase_start;
+    wire         phase_direction;
+    wire [15:0]  phase_steps;   
     
     
     // Device Under Test
@@ -56,5 +58,18 @@ module tb_phase_regs;
         .phase_direction(phase_direction),
         .phase_steps(phase_direction)
     );
+    
+    
+    // generate a 10 MHz clock, period is 100ns
+    initial clk = 1'b0;
+    
+    always #50 clk = ~clk;
+    
+    // simulate reset
+    
+    // simulate when user write data, phase steps and other output signals change accordingly
+    
+    
+    
 
 endmodule
